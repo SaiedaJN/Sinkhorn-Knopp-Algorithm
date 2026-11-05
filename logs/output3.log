@@ -1,0 +1,9 @@
+Enter the number of rows and columns:
+Enter the 2 x 2 matrix (non-negative numbers):
+Enter the 2 row targets:
+Enter the 2 column targets:
+
+Input Matix:
+  1.000000  2.000000
+  0.000000  0.000000
+Error: row 1 sums to zero, cannot sacle it.

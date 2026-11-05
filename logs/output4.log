@@ -1,0 +1,6 @@
+Enter the number of rows and columns:
+Enter the 2 x 3 matrix (non-negative numbers):
+Enter the 2 row targets:
+Enter the 3 column targets:
+Error: row targets sum to 2 but column targets sum to 3.
+They must be equal, otherwise there is no solution.
