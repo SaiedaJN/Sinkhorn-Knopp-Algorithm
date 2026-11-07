@@ -1,0 +1,9 @@
+*.out
+*.err
+slurm-*.out
+data/
+results/
+*.h5
+*.npy
+__pycache__/
+.ipynb_checkpoints/
