@@ -1,0 +1,37 @@
+Start of row scaling serially.
+End of row scaling serially.
+Time for row scaling serially in 24.000 ms
+Start of row scaling with OpenMP (4 threads). 
+End of row scaling in OpenMP.
+Time for row scaling with OpenMP in 13.048 ms.
+Start column scaling serially.
+End of column scaling serially.
+Time for column scaling serially in 136.941 ms.
+Start of column scaling in OpenMP.
+End of column scaling in OpenMP.
+Time for column scaling with OpenMP in 6.247 ms.
+Start of row scaling serially.
+End of row scaling serially.
+Time for row scaling serially in 24.559 ms
+Start of row scaling with OpenMP (4 threads). 
+End of row scaling in OpenMP.
+Time for row scaling with OpenMP in 13.273 ms.
+Start column scaling serially.
+End of column scaling serially.
+Time for column scaling serially in 133.329 ms.
+Start of column scaling in OpenMP.
+End of column scaling in OpenMP.
+Time for column scaling with OpenMP in 6.189 ms.
+Start of row scaling serially.
+End of row scaling serially.
+Time for row scaling serially in 24.178 ms
+Start of row scaling with OpenMP (4 threads). 
+End of row scaling in OpenMP.
+Time for row scaling with OpenMP in 7.698 ms.
+Start column scaling serially.
+End of column scaling serially.
+Time for column scaling serially in 133.461 ms.
+Start of column scaling in OpenMP.
+End of column scaling in OpenMP.
+Time for column scaling with OpenMP in 6.113 ms.
+Result after 3 interations:
