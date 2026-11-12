@@ -229,6 +229,8 @@ int main(void) {
 	
 	int i; j; rows; columns;
 	double *m; *rowTarget; *columnTarget; 
+
+	size_t n = (size_t) rows * columns;	
  
 	/*double *colSum = malloc (oi egt) columns * size f(double));
     	
@@ -236,6 +238,7 @@ int main(void) {
         	printf("Error: could not allocate memory.\n");
         	return 1;
 */
+
 	/* Both sets of targets describe the same total amount (the sum of
        	all matrix entries), so they must add up to the same number.    */
 	double rowTotal = 0.0;
@@ -286,40 +289,34 @@ int main(void) {
 	}
 	
 
-	// result on CPU
-		
+	printf("\nResult after %d iterations:\n", iterations);
+	if (rows <= 10 && columns <= 10) {	// only print small matrices
+		print_matrix(rows, columns, m);
+		print_matrix(m,rows, colums);
+	}
+
+	// result on CPU		
 	double worstRow = 0.0;
 	double worstCol = 0.0; 
 	
 	for(i = 0; i < rows; i++){
 		double s = 0.0;
-		for(j = 0; j< columns; j++){
+		for(j = 0; j < columns; j++){
 			s += m[(size_t)i * columns + j];
 		}
-		if (fabs(s-colTarget[j]) > worstCol) {
+		if (fabs(s-rowTarget[j]) > worstCol) {
 			worstRow = fabs(s- rowTarget[i]);	
 		}
 	}
 
 	
-	printf("Result after %d interations:\n", iterations);
-	//print_matrix(rows, columns, m);
-	if (rows <= 10 && columns <= 10) {	// only print small matrices
-		print_matrix(rows, columns, m);
-	}
-
-
-	
-	for(i = 0; i < rows; i++){
+	for(j = 0; j < columns ; j++){
 		double s = 0.0;
-		for(j = 0; j< columns; j++){
+		for(j = 0; i < rows; i++){
 			s += m[(size_t)i * columns + j];
 		}
 		if (fabs(s-colTarget[j]) > worstCol) {
-			worstRow = fabs(s- rowTarget[i]);	
-		}
-	}
-
+			worstRow = fabs(s- colTarget[i]);	
 		}
 	}
 
