@@ -27,51 +27,6 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 	int i,j;
 	int error = 0;
 
-	/*duplicate the matrix so two versions (serial + parallel) can reach run on identical input and theri results can be compared.)*/
-	size_t total = (size_t)rows * columns;
-	double *copy = malloc (total * sizeof(double));
-	if(copy == NULL) {
-		printf("Error: could not allocate mormory.\n");
-		return -1;
-	}
-	
-	memcpy(copy, m, total * sizeof(double)); // copies the raw bytes of the original matrix 'm'to 'copy'.
-
-//	int k;
-//	int loopIterations = 10;
-
-//	for (k = 0; k < loopIterations; k++) {
-	printf("Start of row scaling serially.\n");
-	start_time = omp_get_wtime();
-
-	for (i = 0; i < rows; i++) {
-		double sumRows = 0.0;
-		for (j = 0; j < columns; j++) {
-			sumRows += copy[(size_t)i * columns + j];
-		}
-		
-	if (sumRows == 0.0) {
-		printf("Error: row %d sums to zero, canot scale it. \n", i);
-		free(copy);
-		return -1;
-	}
-		
-		double factor = rowTarget[i] / sumRows;
-		for (j = 0; j < columns; j++) {
-			copy[(size_t)i * columns + j] *= factor;
-		}
-	}
-	
-	printf("End of row scaling serially.\n");
-	end_time = omp_get_wtime();
-	elapsed_time = end_time - start_time;
-	printf("Time for row scaling serially in %.3f ms\n", elapsed_time * 1000.0);	
-
- 
-	printf("Start of row scaling with OpenMP (%d threads). \n", omp_get_max_threads()); 
-	start_time = omp_get_wtime();
-	
-	// to remove the serial: rm 30-70	
 	/*
 	   Embarrisingly parallel: each row sums its;
 	   The j value is shared and can be overwrite each other's counter; 
@@ -103,7 +58,6 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 	elapsed_time = end_time - start_time; 
 	printf("Time for row scaling with OpenMP in %.3f ms.\n", elapsed_time * 1000.0); 	
 	
-	free(copy);
 	
 	if (error != 0) {
 		printf("Error: a row sums to 0; cannot scale it.\n");
@@ -116,48 +70,6 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 // A function to scale the columns
 int column_scaling(int rows, int columns, double *m, double *colTarget, double *colSum) {
 	int i, j;
-	
-	/*duplicate the matrix so two versions (serial + parallel) can reach run on identical input and theri results can be compared.)*/
-	size_t total = (size_t)rows * columns;
-        double *copy = malloc (total * sizeof(double));
-        if(copy == NULL) {
-                printf("Error: could not allocate mormory.\n");
-                return -1;
-        }
- 
-        memcpy(copy, m, total * sizeof(double)); // copies the raw bytes of the original matrix 'm'to 'copy'.
- 
-	printf("Start column scaling serially.\n");
-	start_time = omp_get_wtime();
-
-	for (j = 0; j < columns; j++ ) {
-		double sumColumn = 0.0;
-		for(i = 0; i < rows; i++){
-			sumColumn  = sumColumn +  copy[(size_t)i * columns + j];	
-		}
-	if (sumColumn == 0.0) {
-		printf("Error: column %d sums to zero, cannot scale it.\n", j);
-		free(copy);
-		return -1; 
-	}
-		double factor = colTarget[j]/sumColumn;	
-		for(i = 0; i < rows; i++){
-			copy[(size_t)i * columns + j] *=  factor;
-		}
-	}
-	
-	printf("End of column scaling serially.\n");
-	end_time = omp_get_wtime();
-	elapsed_time = end_time - start_time;	
-	printf("Time for column scaling serially in %.3f ms.\n", elapsed_time * 1000.0); 	
-
-	/*
- 	All rows are distributed among the threads. A copy of sumColumn was made for each thread to stop overwirting sumColumn;
-	Each thread is given its own private copy of the array and adds the copies together at the end.
-	The factor loop is left serial because it does only columns devision which is tiny compared with 'rows x columns'. Start a 
-	team of threads costs a few microseconds which would cost more than it saves here. 
-	only 'private(j)' because threads writes only to its own rows and only read 'sumColumn'.		
- 	*/
 	
 	printf("Start of column scaling in OpenMP.\n");
 	for (j = 0; j < columns; j++){
@@ -176,7 +88,6 @@ int column_scaling(int rows, int columns, double *m, double *colTarget, double *
 	for (j = 0; j < columns; j++) {
 		if(colSum[j] == 0.0) {
 			printf("Error: column %d sums to zero, cannot salce it.\n", j);
-			free(copy);
 			return -1;
 		}
 		colSum[j] = colTarget[j] / colSum[j]; 
@@ -195,8 +106,6 @@ int column_scaling(int rows, int columns, double *m, double *colTarget, double *
 	elapsed_time = end_time - start_time;
 	printf("Time for column scaling with OpenMP in %.3f ms.\n", elapsed_time * 1000.0);		
 
-	free(copy);
-
 	return 0; 
 }
 
@@ -206,10 +115,18 @@ double row_error (int rows, int columns, double *m, double *rowTarget) {
 
 	int i, j =0;
 	double worst = 0.0;
-	for (i =0; i < rows; i++) {
+	
+	/*
+ 	Each thread computes row sums for its rows and keeps its own worst.
+	 At the end, OpenMP keeps the largest one. 
+	This uses the same idea as the + reduction, with “max” in place of “add.”
+	*/
+
+	#pragma omp prallel for private(j) reduction(max:worst)
+	for (i = 0; i < rows; i++) {
 		double sumRow = 0.0;
 		for (j = 0; j < columns; j++){
-			sumRow += m[i * columns + j];
+			sumRow += m[(size_t)i * columns + j];
 		}
 		double diff = fabs(sumRow - rowTarget[i]);
 		if (diff > worst) {

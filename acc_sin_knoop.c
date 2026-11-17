@@ -33,19 +33,20 @@ void print_matrix(int rows, int columns, double *m) {
 //A fuction to scal the rows
 int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 	int i,j;
+	size_t n = (size_t)rows * columns;
 	int error = 0;
 
 	/*
-	   Embarrisingly parallel: each row sums its;
-	   The j value is shared and can be overwrite each other's counter; 
-	   Private(j) makes a separate copy of j for each thread.
-	   sumRow & factor are defined inside the loop so they have their own copies.
-	   Give each thread its own error flag and add them together at the end because cannot break in the middle of prallel loop
+	OpenAcc has two levels of parallelism: 
+	gang: a group of gpu threads working together.
+	vector: threads inside a gang. 
+	Each row gets a gang, the threads(vecotr) in the gang divide the columns in the rows between them.
 	*/
 		
-	#pragma omp parallel for private(j) reduction(+:error)
+	#pragma acc parallel loop gang present(m[0:n], rowTarget[0:rows]) reduction(+:error)
 	for (i = 0; i < rows; i++ ){
 		double sumRow = 0.0;
+		#pragma acc loop vector reduction(+:sumRow)  //all the threads add to the same sumRow; Each thread keeps a private sumRow and combine the partial sums at the end.
 		for (j = 0; j < columns; j++){
 			sumRow += m[(size_t)i * columns + j];
 		}		
@@ -56,16 +57,17 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 	}
 
 		double factor = rowTarget[i]/ sumRow;
+		#pragma acc loop vector
 		for (j = 0; j < columns; j++){
 			m[(size_t)i * columns + j] *= factor;
 		}
 	}
 
-	printf("End of row scaling in OpenMP.\n");
+	/*printf("End of row scaling in OpenMP.\n");
 	end_time = omp_get_wtime();
 	elapsed_time = end_time - start_time; 
 	printf("Time for row scaling with OpenMP in %.3f ms.\n", elapsed_time * 1000.0); 	
-		
+	*/	
 	if (error != 0) {
 		printf("Error: a row sums to 0; cannot scale it.\n");
 		return -1; 
@@ -77,17 +79,31 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 // A function to scale the columns
 int column_scaling(int rows, int columns, double *m, double *colTarget, double *colSum) {
 	int i, j;
-	
-	printf("Start of column scaling in OpenMP.\n");
+	size_t() n = (size_t) rows * columns;
+	int error = 0; 
+
+	/*printf("Start of column scaling in OpenACC.\n");
 	for (j = 0; j < columns; j++){
 		colSum[j] = 0.0;
-	}
+	}*/
 	
-	start_time = omp_get_wtime();
-	#pragma omp parallel for private(j) reduction(+:colSum[:columns])  
-	for(i = 0; i < rows; i++) {
-		for (j = 0; j < columns; j++){
-			colSum[j] += m[(size_t)i * columns + j];
+	//start_time = omp_get_wtime();
+	
+	/*
+ 	Give each GPU thread one column and let it walk down. At every step, neighbouring threads 
+	(columns j, j+1, j+2 , ...) read neighbouring memory addresses, which GPU combines into one fast read called "coalesced access".
+	No two threads touch the same columns, so no reduction is needed and sum + happen in One GPU loop. 
+ 	Note: CPU: each thread works alone. It wants its own data to sit next to itself in memory, which means walking along a row.
+	GPU: threads run in groups of 32 that all execute the same step at the same moment. If the 32 threads ask for 32 neighbouring 
+	addresses at once, the GPU combines them into one single read. This is called coalesced access.
+	*/
+
+	#pragma acc parallel loop gang vector present(m[0:n], colTarget[0:columns]) reduction(+:error)  
+	for(j = 0; j < columns; j++) {
+		double sumCol =m 0.0;
+		#pragma acc loop seq	 //execute the loop sequentially 
+		for (i = 0; i < rows; i++){
+			sumCol += m[(size_t)i * columns + j];
 		}
 	}
 	
@@ -319,7 +335,11 @@ int main(void) {
 			worstRow = fabs(s- colTarget[i]);	
 		}
 	}
-
+	
+	double time = time_end_run_algo - time_end_copyin;
+	printf("Copy to GPU: %0.4f seconds\n", time_end_copyin - time_start_copyin );
+	printf("Time %0.4f seconds (%0.3f ms per iterations).\n ", time , 1000.0 * time / iterations);
+	printf("Copy back to CPU: %0.4f seconds\n", time_end_copyout - time_end_run_algo);
 		
 /*
 	printf("\nColumn sums(target):\n");	
