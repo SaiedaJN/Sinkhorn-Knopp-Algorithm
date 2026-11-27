@@ -1,9 +1,18 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <time.h>
 
 #define TOLERANCE 1e-9
 #define MAX_ITERATIONS 1000
+
+
+double get_time(void) {
+	struct timespec ts;
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return ts.tv_sec + 1e-9 * ts.tv_nsec;
+}
+
 
 // A function to print the matrix
 void print_matrix(int rows, int columns, double *m) {
@@ -45,7 +54,7 @@ int column_scaling(int rows, int columns, double *m, double *colTarget) {
 	int i, j;
 	for (j = 0; j < columns; j++ ){
 		double sumColumn = 0.0;
-		for(i = 0; i < ows; i++){
+		for(i = 0; i < rows; i++){
 			sumColumn  = sumColumn +  m[i * columns + j];	
 		}
 	if (sumColumn == 0.0) {
@@ -116,7 +125,7 @@ int main(void) {
 	
 
 	// memory allocation
-	double *m = malloc (rows * columns * sizeof(double));	
+	double *m = malloc ((size_t)rows * columns * sizeof(double));	
 	double *rowTarget = malloc (rows * sizeof(double));
 	double *colTarget = malloc (columns * sizeof (double));
 	
@@ -168,11 +177,15 @@ int main(void) {
 	}
 
 
-	printf("\nInput Matix:\n");
-	print_matrix(rows, columns, m);
+	if (rows <= 10 && columns <= 10) {
+		print_matrix(rows, columns, m);
+	}
 
-
+	printf("\nMatrix: %d x %d, running on CPU (serial)\n", rows, columns);
+	double time_start = get_time();
 	int iterations = Sinkhorn_Knopp(rows, columns, m, rowTarget, colTarget);
+	double time = get_time() - time_start;	
+
 	if(iterations < 0) {
 		free(m);
 		free(rowTarget);
@@ -181,32 +194,32 @@ int main(void) {
 	}
 	
 
-	// result
-	printf("Result after %d interations:\n");
-	print_matrix(rows, columns, m);
-
-	printf("\nRow sums(target):\n");
-	for(i = 0; i < rows; i++){
-		double s = 0.0;
-		for(j = 0; j< columns; j++){
-			s += m[i * columns + j];
-		}
-		printf("%0.6f, %0.6f \n", s, rowTarget[i]);
+	printf("\nResult after %d iterations:\n", iterations);
+	if (rows <= 10 && columns <= 10) {	// only print small matrices
+		print_matrix(rows, columns, m);
 	}
 
-		
+	double worstRow = 0.0;
+	double worstCol = 0.0;
 
-	printf("\nColumn sums(target):\n");	
+	for(i = 0; i < rows; i++){
+		double s = 0.0;
+		for(j = 0; j < columns; j++){
+			s += m[(size_t)i * columns + j];
+		}
+		if (fabs(s - rowTarget[i]) > worstRow) worstRow = fabs(s - rowTarget[i]);
+	}
 	for(j = 0; j < columns; j++){
 		double s = 0.0;
 		for (i = 0; i < rows; i++) {
-			s += m[i * columns +j];
+			s += m[(size_t)i * columns + j];
 		}
-		printf("%0.6f, %0.6f \n", s, colTarget[j]);
-
+		if (fabs(s - colTarget[j]) > worstCol) worstCol = fabs(s - colTarget[j]);
 	}
 
-	printf("\n");
+	printf("Largest row error    : %.3e\n", worstRow);
+	printf("Largest column error : %.3e\n", worstCol);
+	printf("Time %0.4f seconds (%0.3f ms per iterations).\n", time, 1000.0 * time / iterations);
 
 
 	free(m);

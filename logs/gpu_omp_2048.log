@@ -1,0 +1,11 @@
+Enter the 2048 row targets:
+Enter the 2048 column targets:
+
+Matrix: 2048 x 2048, running on GPUs
+
+Result after 3 iterations:
+Largest row error    : 8.292e-11
+Largest column error : 1.000e+00
+Copy to GPU: 0.0191 seconds
+Time 0.0092 seconds (3.080 ms per iterations).
+ Copy back to CPU: 0.0183 seconds

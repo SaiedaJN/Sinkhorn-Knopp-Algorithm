@@ -7,8 +7,6 @@
 #define TOLERANCE 1e-9
 #define MAX_ITERATIONS 1000
 
-double start_time, end_time, elapsed_time;
-	
 
 // A function to print the matrix
 void print_matrix(int rows, int columns, double *m) {
@@ -53,10 +51,6 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 			m[(size_t)i * columns + j] *= factor;
 		}
 	}
-	printf("End of row scaling in OpenMP.\n");
-	end_time = omp_get_wtime();
-	elapsed_time = end_time - start_time; 
-	printf("Time for row scaling with OpenMP in %.3f ms.\n", elapsed_time * 1000.0); 	
 	
 	
 	if (error != 0) {
@@ -71,12 +65,10 @@ int row_scaling(int rows, int columns, double *m, double *rowTarget) {
 int column_scaling(int rows, int columns, double *m, double *colTarget, double *colSum) {
 	int i, j;
 	
-	printf("Start of column scaling in OpenMP.\n");
 	for (j = 0; j < columns; j++){
 		colSum[j] = 0.0;
 	}
 	
-	start_time = omp_get_wtime();
 	#pragma omp parallel for private(j) reduction(+:colSum[:columns])  
 	for(i = 0; i < rows; i++) {
 		for (j = 0; j < columns; j++){
@@ -101,11 +93,6 @@ int column_scaling(int rows, int columns, double *m, double *colTarget, double *
 		}
 	}
 	
-	printf("End of column scaling in OpenMP.\n");
-	end_time = omp_get_wtime();
-	elapsed_time = end_time - start_time;
-	printf("Time for column scaling with OpenMP in %.3f ms.\n", elapsed_time * 1000.0);		
-
 	return 0; 
 }
 
@@ -119,10 +106,10 @@ double row_error (int rows, int columns, double *m, double *rowTarget) {
 	/*
  	Each thread computes row sums for its rows and keeps its own worst.
 	 At the end, OpenMP keeps the largest one. 
-	This uses the same idea as the + reduction, with “max” in place of “add.”
+	This uses the same idea as the + reduction
 	*/
 
-	#pragma omp prallel for private(j) reduction(max:worst)
+	#pragma omp parallel for private(j) reduction(max:worst)
 	for (i = 0; i < rows; i++) {
 		double sumRow = 0.0;
 		for (j = 0; j < columns; j++){
@@ -232,13 +219,15 @@ int main(void) {
 	}
 
 
-//	printf("\nInput Matix:\n");
-	//print_matrix(rows, columns, m);
+	printf("\nMatrix: %d x %d, running on CPU (OpenMP, %d threads)\n", rows, columns, omp_get_max_threads());
 	if (rows <= 10 && columns <= 10) {	// only print small matrices
 		print_matrix(rows, columns, m);
 	}
 
+	double time_start = omp_get_wtime();
 	int iterations = Sinkhorn_Knopp(rows, columns, m, rowTarget, colTarget, colSum);
+	double time = omp_get_wtime() - time_start;	
+
 	if(iterations < 0) {
 		free(m);
 		free(rowTarget);
@@ -247,38 +236,28 @@ int main(void) {
 		return 1; 
 	}
 	
-
-	// result
-	printf("Result after %d interations:\n", iterations);
-	//print_matrix(rows, columns, m);
+	//Result 
+	printf("\nResult after %d iterations:\n", iterations);
 	if (rows <= 10 && columns <= 10) {	// only print small matrices
 		print_matrix(rows, columns, m);
 	}
 
-/*
-	printf("\nRow sums(target):\n");
+	double worstRow = 0.0, worstCol = 0.0;
 	for(i = 0; i < rows; i++){
 		double s = 0.0;
-		for(j = 0; j< columns; j++){
-			s += m[i * columns + j];
-		}
-		printf("%0.6f, %0.6f \n", s, rowTarget[i]);
+		for(j = 0; j < columns; j++) s += m[(size_t)i * columns + j];
+		if (fabs(s - rowTarget[i]) > worstRow) worstRow = fabs(s - rowTarget[i]);
 	}
-*/
-		
-/*
-	printf("\nColumn sums(target):\n");	
 	for(j = 0; j < columns; j++){
 		double s = 0.0;
-		for (i = 0; i < rows; i++) {
-			s += m[i * columns +j];
-		}
-		printf("%0.6f, %0.6f \n", s, colTarget[j]);
-
+		for(i = 0; i < rows; i++) s += m[(size_t)i * columns + j];
+		if (fabs(s - colTarget[j]) > worstCol) worstCol = fabs(s - colTarget[j]);
 	}
+	printf("Largest row error    : %.3e\n", worstRow);
+	printf("Largest column error : %.3e\n", worstCol);
+	printf("Time %0.4f seconds (%0.3f ms per iterations).\n", time, 1000.0 * time / iterations);
 
-	printf("\n");
-*/
+	// result
 
 	free(m);
 	free(rowTarget);

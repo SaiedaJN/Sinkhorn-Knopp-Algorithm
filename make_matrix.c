@@ -1,4 +1,4 @@
-/*x.c  -  write a test matrix file for sinkhorn
+/*make_matrix.c  -  write a test matrix file for sinkhorn
  *
  *  * The file has the same format that sinkhorn.c reads:
  *   *     rows columns
