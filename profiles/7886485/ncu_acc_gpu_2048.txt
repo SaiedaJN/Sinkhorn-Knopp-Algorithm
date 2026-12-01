@@ -1,0 +1,20 @@
+==PROF== Connected to process 73961 (/home/3686/cpeg667/bin/acc_gpu)
+==PROF== Profiling "row_scaling_47" - 0 (1/6): 0%....50%....100% - 19 passes
+==PROF== Profiling "row_scaling_47" - 1 (2/6): 0%....50%....100% - 19 passes
+==PROF== Profiling "column_scaling_102" - 2 (3/6): 0%....50%....100% - 19 passes
+==PROF== Profiling "column_scaling_102" - 3 (4/6): 0%....50%....100% - 19 passes
+==PROF== Profiling "row_error_149" - 4 (5/6): 0%....50%....100% - 19 passes
+==PROF== Profiling "row_error_149" - 5 (6/6): 0%....50%....100% - 19 passes
+==PROF== Disconnected from process 73961
+Enter the 2048 row targets:
+Enter the 2048 column targets:
+
+Matrix: 2048 x 2048, running on GPU
+
+Result after 3 iterations:
+Largest row error    : 8.292e-11
+Largest column error : 5.329e-15
+Copy to GPU: 0.0117 seconds
+Time 0.8140 seconds (271.338 ms per iterations).
+Copy back to CPU: 0.0145 seconds
+==PROF== Report: /home/3686/cpeg667/profiles/7886485/ncu_acc_gpu_2048.ncu-rep

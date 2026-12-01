@@ -1,0 +1,137 @@
+Enter the 2048 row targets:
+Enter the 2048 column targets:
+
+Matrix: 2048 x 2048, running on GPUs
+
+Result after 3 iterations:
+Largest row error    : 8.292e-11
+Largest column error : 5.329e-15
+Copy to GPU: 0.0086 seconds
+Time 0.0048 seconds (1.589 ms per iterations).
+Copy back to CPU: 0.0075 seconds
+Generating '/tmp/nsys-report-ce7b.qdstrm'
+[1/9] [0%                          ] nsys_omp_gpu_2048.nsys-rep[1/9] [0%                          ] nsys_omp_gpu_2048.nsys-rep[1/9] [9%                          ] nsys_omp_gpu_2048.nsys-rep[1/9] [===23%                      ] nsys_omp_gpu_2048.nsys-rep[1/9] [===============67%          ] nsys_omp_gpu_2048.nsys-rep[1/9] [================68%         ] nsys_omp_gpu_2048.nsys-rep[1/9] [================69%         ] nsys_omp_gpu_2048.nsys-rep[1/9] [================70%         ] nsys_omp_gpu_2048.nsys-rep[1/9] [=================72%        ] nsys_omp_gpu_2048.nsys-rep[1/9] [==================78%       ] nsys_omp_gpu_2048.nsys-rep[1/9] [===================79%      ] nsys_omp_gpu_2048.nsys-rep[1/9] [===================80%      ] nsys_omp_gpu_2048.nsys-rep[1/9] [===================81%      ] nsys_omp_gpu_2048.nsys-rep[1/9] [====================85%     ] nsys_omp_gpu_2048.nsys-rep[1/9] [=====================86%    ] nsys_omp_gpu_2048.nsys-rep[1/9] [=====================87%    ] nsys_omp_gpu_2048.nsys-rep[1/9] [=====================88%    ] nsys_omp_gpu_2048.nsys-rep[1/9] [=======================93%  ] nsys_omp_gpu_2048.nsys-rep[1/9] [=======================94%  ] nsys_omp_gpu_2048.nsys-rep[1/9] [=======================95%  ] nsys_omp_gpu_2048.nsys-rep[1/9] [=======================96%  ] nsys_omp_gpu_2048.nsys-rep[1/9] [========================97% ] nsys_omp_gpu_2048.nsys-rep[1/9] [========================98% ] nsys_omp_gpu_2048.nsys-rep[1/9] [========================100%] nsys_omp_gpu_2048.nsys-rep[1/9] [========================100%] nsys_omp_gpu_2048.nsys-rep[1/9] [========================100%] nsys_omp_gpu_2048.nsys-rep
+[2/9] [0%                          ] nsys_omp_gpu_2048.sqlite[2/9] [1%                          ] nsys_omp_gpu_2048.sqlite[2/9] [2%                          ] nsys_omp_gpu_2048.sqlite[2/9] [3%                          ] nsys_omp_gpu_2048.sqlite[2/9] [4%                          ] nsys_omp_gpu_2048.sqlite[2/9] [5%                          ] nsys_omp_gpu_2048.sqlite[2/9] [6%                          ] nsys_omp_gpu_2048.sqlite[2/9] [7%                          ] nsys_omp_gpu_2048.sqlite[2/9] [8%                          ] nsys_omp_gpu_2048.sqlite[2/9] [9%                          ] nsys_omp_gpu_2048.sqlite[2/9] [10%                         ] nsys_omp_gpu_2048.sqlite[2/9] [11%                         ] nsys_omp_gpu_2048.sqlite[2/9] [12%                         ] nsys_omp_gpu_2048.sqlite[2/9] [13%                         ] nsys_omp_gpu_2048.sqlite[2/9] [14%                         ] nsys_omp_gpu_2048.sqlite[2/9] [=15%                        ] nsys_omp_gpu_2048.sqlite[2/9] [=16%                        ] nsys_omp_gpu_2048.sqlite[2/9] [=17%                        ] nsys_omp_gpu_2048.sqlite[2/9] [==18%                       ] nsys_omp_gpu_2048.sqlite[2/9] [==19%                       ] nsys_omp_gpu_2048.sqlite[2/9] [==20%                       ] nsys_omp_gpu_2048.sqlite[2/9] [==21%                       ] nsys_omp_gpu_2048.sqlite[2/9] [===22%                      ] nsys_omp_gpu_2048.sqlite[2/9] [===23%                      ] nsys_omp_gpu_2048.sqlite[2/9] [===24%                      ] nsys_omp_gpu_2048.sqlite[2/9] [====25%                     ] nsys_omp_gpu_2048.sqlite[2/9] [====26%                     ] nsys_omp_gpu_2048.sqlite[2/9] [====27%                     ] nsys_omp_gpu_2048.sqlite[2/9] [====28%                     ] nsys_omp_gpu_2048.sqlite[2/9] [=====29%                    ] nsys_omp_gpu_2048.sqlite[2/9] [=====30%                    ] nsys_omp_gpu_2048.sqlite[2/9] [=====31%                    ] nsys_omp_gpu_2048.sqlite[2/9] [=====32%                    ] nsys_omp_gpu_2048.sqlite[2/9] [======33%                   ] nsys_omp_gpu_2048.sqlite[2/9] [======34%                   ] nsys_omp_gpu_2048.sqlite[2/9] [======35%                   ] nsys_omp_gpu_2048.sqlite[2/9] [=======36%                  ] nsys_omp_gpu_2048.sqlite[2/9] [=======37%                  ] nsys_omp_gpu_2048.sqlite[2/9] [=======38%                  ] nsys_omp_gpu_2048.sqlite[2/9] [=======39%                  ] nsys_omp_gpu_2048.sqlite[2/9] [========40%                 ] nsys_omp_gpu_2048.sqlite[2/9] [========41%                 ] nsys_omp_gpu_2048.sqlite[2/9] [========42%                 ] nsys_omp_gpu_2048.sqlite[2/9] [=========43%                ] nsys_omp_gpu_2048.sqlite[2/9] [=========44%                ] nsys_omp_gpu_2048.sqlite[2/9] [=========45%                ] nsys_omp_gpu_2048.sqlite[2/9] [=========46%                ] nsys_omp_gpu_2048.sqlite[2/9] [==========47%               ] nsys_omp_gpu_2048.sqlite[2/9] [==========48%               ] nsys_omp_gpu_2048.sqlite[2/9] [==========49%               ] nsys_omp_gpu_2048.sqlite[2/9] [===========50%              ] nsys_omp_gpu_2048.sqlite[2/9] [===========51%              ] nsys_omp_gpu_2048.sqlite[2/9] [===========52%              ] nsys_omp_gpu_2048.sqlite[2/9] [===========53%              ] nsys_omp_gpu_2048.sqlite[2/9] [============54%             ] nsys_omp_gpu_2048.sqlite[2/9] [============55%             ] nsys_omp_gpu_2048.sqlite[2/9] [============56%             ] nsys_omp_gpu_2048.sqlite[2/9] [============57%             ] nsys_omp_gpu_2048.sqlite[2/9] [=============58%            ] nsys_omp_gpu_2048.sqlite[2/9] [=============59%            ] nsys_omp_gpu_2048.sqlite[2/9] [=============60%            ] nsys_omp_gpu_2048.sqlite[2/9] [==============61%           ] nsys_omp_gpu_2048.sqlite[2/9] [==============62%           ] nsys_omp_gpu_2048.sqlite[2/9] [==============63%           ] nsys_omp_gpu_2048.sqlite[2/9] [==============64%           ] nsys_omp_gpu_2048.sqlite[2/9] [===============65%          ] nsys_omp_gpu_2048.sqlite[2/9] [===============66%          ] nsys_omp_gpu_2048.sqlite[2/9] [===============67%          ] nsys_omp_gpu_2048.sqlite[2/9] [================68%         ] nsys_omp_gpu_2048.sqlite[2/9] [================69%         ] nsys_omp_gpu_2048.sqlite[2/9] [================70%         ] nsys_omp_gpu_2048.sqlite[2/9] [================71%         ] nsys_omp_gpu_2048.sqlite[2/9] [=================72%        ] nsys_omp_gpu_2048.sqlite[2/9] [=================73%        ] nsys_omp_gpu_2048.sqlite[2/9] [=================74%        ] nsys_omp_gpu_2048.sqlite[2/9] [==================75%       ] nsys_omp_gpu_2048.sqlite[2/9] [==================76%       ] nsys_omp_gpu_2048.sqlite[2/9] [==================77%       ] nsys_omp_gpu_2048.sqlite[2/9] [==================78%       ] nsys_omp_gpu_2048.sqlite[2/9] [===================79%      ] nsys_omp_gpu_2048.sqlite[2/9] [===================80%      ] nsys_omp_gpu_2048.sqlite[2/9] [===================81%      ] nsys_omp_gpu_2048.sqlite[2/9] [===================82%      ] nsys_omp_gpu_2048.sqlite[2/9] [====================83%     ] nsys_omp_gpu_2048.sqlite[2/9] [====================84%     ] nsys_omp_gpu_2048.sqlite[2/9] [====================85%     ] nsys_omp_gpu_2048.sqlite[2/9] [=====================86%    ] nsys_omp_gpu_2048.sqlite[2/9] [=====================87%    ] nsys_omp_gpu_2048.sqlite[2/9] [=====================88%    ] nsys_omp_gpu_2048.sqlite[2/9] [=====================89%    ] nsys_omp_gpu_2048.sqlite[2/9] [======================90%   ] nsys_omp_gpu_2048.sqlite[2/9] [======================91%   ] nsys_omp_gpu_2048.sqlite[2/9] [======================92%   ] nsys_omp_gpu_2048.sqlite[2/9] [=======================93%  ] nsys_omp_gpu_2048.sqlite[2/9] [=======================94%  ] nsys_omp_gpu_2048.sqlite[2/9] [=======================95%  ] nsys_omp_gpu_2048.sqlite[2/9] [=======================96%  ] nsys_omp_gpu_2048.sqlite[2/9] [========================97% ] nsys_omp_gpu_2048.sqlite[2/9] [========================98% ] nsys_omp_gpu_2048.sqlite[2/9] [========================99% ] nsys_omp_gpu_2048.sqlite[2/9] [========================100%] nsys_omp_gpu_2048.sqlite[2/9] [========================100%] nsys_omp_gpu_2048.sqlite
+SKIPPED: /home/3686/cpeg667/profiles/7886485/nsys_omp_gpu_2048.sqlite does not contain OpenMP event data.
+[3/9] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)      Med (ns)    Min (ns)   Max (ns)   StdDev (ns)            Name         
+ --------  ---------------  ---------  -----------  ------------  --------  ----------  ------------  ----------------------
+     60.7      191,575,506         23  8,329,369.8  10,059,981.0     2,070  43,083,501  10,453,699.5  poll                  
+     18.6       58,818,852        610     96,424.3       8,800.0       434  35,288,843   1,432,618.3  ioctl                 
+     15.1       47,795,390         11  4,345,035.5   2,063,579.0        38  21,214,373   6,291,233.3  sem_timedwait         
+      2.0        6,252,658      1,461      4,279.7       4,167.0     1,725      18,601       1,239.7  openat                
+      1.1        3,473,375         37     93,875.0       4,873.0     3,310   2,891,163     473,471.6  mmap64                
+      1.1        3,433,309          2  1,716,654.5   1,716,654.5     3,436   3,429,873   2,422,856.8  pthread_cond_broadcast
+      0.4        1,179,490      1,126      1,047.5         909.0       296      88,825       2,655.3  read                  
+      0.2          713,763          4    178,440.8      93,242.0    60,715     466,564     193,035.2  pthread_create        
+      0.2          585,702         22     26,622.8       3,538.5     1,142     412,970      88,026.0  mmap                  
+      0.2          496,589         14     35,470.6      41,741.0       643      57,444      17,243.6  write                 
+      0.1          423,667      1,410        300.5          83.0        34      35,807       2,058.0  fgets                 
+      0.1          201,740         63      3,202.2       2,651.0       703      16,696       2,198.7  open64                
+      0.1          199,202         32      6,225.1       3,085.5     1,467      60,858      11,453.1  fclose                
+      0.1          164,914         33      4,997.4       3,943.0       732      20,375       4,126.4  fopen                 
+      0.0           84,479          1     84,479.0      84,479.0    84,479      84,479           0.0  pthread_cond_wait     
+      0.0           37,372          9      4,152.4       3,436.0     1,388      10,002       2,622.1  open                  
+      0.0           26,557         76        349.4         288.0       204       1,010         159.6  fcntl                 
+      0.0           19,015          7      2,716.4       2,396.0       857       5,285       1,568.0  munmap                
+      0.0           15,273          2      7,636.5       7,636.5     6,492       8,781       1,618.6  fread                 
+      0.0           11,690          2      5,845.0       5,845.0     4,864       6,826       1,387.3  fwrite                
+      0.0           10,330          4      2,582.5       2,465.5     1,852       3,547         732.1  mprotect              
+      0.0            9,890          3      3,296.7       3,097.0     2,977       3,816         453.7  fopen64               
+      0.0            8,462          3      2,820.7       2,653.0     1,944       3,865         971.4  pipe2                 
+      0.0            8,294          2      4,147.0       4,147.0     2,405       5,889       2,463.6  socket                
+      0.0            7,418          1      7,418.0       7,418.0     7,418       7,418           0.0  connect               
+      0.0            3,988         10        398.8         377.0       225         707         170.4  dup                   
+      0.0            1,710          1      1,710.0       1,710.0     1,710       1,710           0.0  bind                  
+      0.0              475          1        475.0         475.0       475         475           0.0  listen                
+
+[4/9] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)      Med (ns)     Min (ns)    Max (ns)   StdDev (ns)          Name        
+ --------  ---------------  ---------  ------------  ------------  ----------  ----------  -----------  --------------------
+     49.1       21,330,061          1  21,330,061.0  21,330,061.0  21,330,061  21,330,061          0.0  cuMemAllocManaged   
+     27.3       11,836,109         11   1,076,009.9     263,609.0      41,836   7,433,620  2,143,661.9  cuMemcpyDtoHAsync_v2
+     19.1        8,315,354          3   2,771,784.7      16,550.0      11,218   8,287,586  4,776,824.8  cuMemcpyHtoDAsync_v2
+      2.2          963,977          1     963,977.0     963,977.0     963,977     963,977          0.0  cuMemAllocHost_v2   
+      0.8          350,108          1     350,108.0     350,108.0     350,108     350,108          0.0  cuModuleLoadDataEx  
+      0.7          323,796          6      53,966.0      10,807.0       3,999     160,606     71,499.6  cuMemAlloc_v2       
+      0.3          123,141         10      12,314.1       7,687.0       6,398      45,272     12,029.5  cuLaunchKernel      
+      0.2           68,060         16       4,253.8       3,557.0       2,700      14,320      2,795.2  cuMemsetD32Async    
+      0.1           55,099         12       4,591.6       2,286.5       2,067      27,510      7,274.1  cuStreamSynchronize 
+      0.1           48,701          7       6,957.3       5,099.0       4,180      18,368      5,064.5  cuMemcpyAsync       
+      0.0            4,764          1       4,764.0       4,764.0       4,764       4,764          0.0  cuInit              
+      0.0            3,644          4         911.0         555.0         257       2,277        921.6  cuCtxSetCurrent     
+
+[5/9] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)                Name              
+ --------  ---------------  ---------  -----------  -----------  ---------  ---------  -----------  --------------------------------
+     70.6        3,034,700          3  1,011,566.7  1,013,945.0  1,000,826  1,019,929      9,771.1  nvkernel_column_scaling_F1L102_9
+     17.9          767,996          3    255,998.7    252,767.0    251,902    263,327      6,361.2  nvkernel_row_scaling_F1L55_2    
+     11.3          485,437          3    161,812.3    162,015.0    159,647    163,775      2,071.4  nvkernel_row_error_F1L141_13    
+      0.2            8,895          1      8,895.0      8,895.0      8,895      8,895          0.0  nvkernel_main_F1L273_18         
+
+[6/9] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)  Min (ns)  Max (ns)   StdDev (ns)      Operation     
+ --------  ---------------  -----  ---------  --------  --------  ---------  -----------  ------------------
+     53.2        8,106,252     10  810,625.2   1,440.0     1,407  8,089,933  2,557,688.1  [CUDA memcpy HtoD]
+     46.6        7,103,602     11  645,782.0   1,504.0     1,504  7,087,347  2,136,425.4  [CUDA memcpy DtoH]
+      0.1           22,110     16    1,381.9   1,344.0     1,343      1,760        102.1  [CUDA memset]     
+
+[7/9] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)      Operation     
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------
+     33.591     10     3.359     0.001     0.001    33.554       10.610  [CUDA memcpy HtoD]
+     33.554     11     3.050     0.000     0.000    33.554       10.117  [CUDA memcpy DtoH]
+      0.000     16     0.000     0.000     0.000     0.000        0.000  [CUDA memset]     
+
+[8/9] Executing 'openmp_sum' stats report
+[9/9] Executing 'openacc_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)                    Name                  
+ --------  ---------------  ---------  -----------  -----------  ---------  ---------  -----------  ----------------------------------------
+     20.7        8,591,508          1  8,591,508.0  8,591,508.0  8,591,508  8,591,508          0.0  Enter Data@gpu_omp_sin_knoop.c:287      
+     20.1        8,323,955          3  2,774,651.7     18,956.0     12,973  8,292,026  4,778,187.3  Enqueue Upload@gpu_omp_sin_knoop.c:287  
+     17.9        7,450,091          1  7,450,091.0  7,450,091.0  7,450,091  7,450,091          0.0  Exit Data@gpu_omp_sin_knoop.c:294       
+     17.9        7,435,278          1  7,435,278.0  7,435,278.0  7,435,278  7,435,278          0.0  Enqueue Download@gpu_omp_sin_knoop.c:294
+      7.5        3,099,239          3  1,033,079.7  1,036,710.0  1,024,961  1,037,568      7,044.0  Exit Data@gpu_omp_sin_knoop.c:102       
+      7.4        3,071,493          3  1,023,831.0  1,027,565.0  1,015,558  1,028,370      7,175.9  Enqueue Download@gpu_omp_sin_knoop.c:119
+      2.0          824,493          3    274,831.0    273,542.0    272,159    278,792      3,499.3  Exit Data@gpu_omp_sin_knoop.c:55        
+      1.9          794,366          3    264,788.7    265,004.0    263,915    265,447        788.4  Enqueue Download@gpu_omp_sin_knoop.c:73 
+      1.3          533,214          3    177,738.0    178,007.0    173,800    181,407      3,810.6  Exit Data@gpu_omp_sin_knoop.c:141       
+      1.2          507,660          3    169,220.0    169,436.0    165,405    172,819      3,711.7  Enqueue Download@gpu_omp_sin_knoop.c:151
+      0.9          376,476          1    376,476.0    376,476.0    376,476    376,476          0.0  Device Init@gpu_omp_sin_knoop.c:273     
+      0.2          102,773          1    102,773.0    102,773.0    102,773    102,773          0.0  Exit Data@gpu_omp_sin_knoop.c:273       
+      0.2          102,520          1    102,520.0    102,520.0    102,520    102,520          0.0  Enter Data@gpu_omp_sin_knoop.c:273      
+      0.1           54,043          3     18,014.3     20,077.0     10,166     23,800      7,047.2  Enter Data@gpu_omp_sin_knoop.c:55       
+      0.1           46,675          1     46,675.0     46,675.0     46,675     46,675          0.0  Enqueue Download@gpu_omp_sin_knoop.c:276
+      0.1           35,288          3     11,762.7     11,243.0     10,974     13,071      1,141.0  Enter Data@gpu_omp_sin_knoop.c:141      
+      0.1           33,068          3     11,022.7      9,900.0      9,740     13,428      2,084.6  Enter Data@gpu_omp_sin_knoop.c:102      
+      0.1           29,235          1     29,235.0     29,235.0     29,235     29,235          0.0  Wait@gpu_omp_sin_knoop.c:287            
+      0.0           17,655          3      5,885.0      5,033.0      4,737      7,885      1,738.4  Enqueue Upload@gpu_omp_sin_knoop.c:55   
+      0.0           16,366          3      5,455.3      5,460.0      5,373      5,533         80.1  Enqueue Upload@gpu_omp_sin_knoop.c:141  
+      0.0           14,385          3      4,795.0      4,532.0      4,412      5,441        562.7  Enqueue Upload@gpu_omp_sin_knoop.c:102  
+      0.0           12,151          1     12,151.0     12,151.0     12,151     12,151          0.0  Wait@gpu_omp_sin_knoop.c:276            
+      0.0           11,044          3      3,681.3      3,686.0      3,623      3,735         56.1  Wait@gpu_omp_sin_knoop.c:119            
+      0.0           10,237          3      3,412.3      3,307.0      3,244      3,686        239.1  Wait@gpu_omp_sin_knoop.c:73             
+      0.0            9,867          3      3,289.0      3,270.0      3,242      3,355         58.8  Wait@gpu_omp_sin_knoop.c:151            
+      0.0            3,940          1      3,940.0      3,940.0      3,940      3,940          0.0  Wait@gpu_omp_sin_knoop.c:294            
+      0.0                0          1          0.0          0.0          0          0          0.0  Alloc@gpu_omp_sin_knoop.c:273           
+      0.0                0          3          0.0          0.0          0          0          0.0  Alloc@gpu_omp_sin_knoop.c:287           
+      0.0                0          3          0.0          0.0          0          0          0.0  Create@gpu_omp_sin_knoop.c:102          
+      0.0                0          3          0.0          0.0          0          0          0.0  Create@gpu_omp_sin_knoop.c:141          
+      0.0                0          1          0.0          0.0          0          0          0.0  Create@gpu_omp_sin_knoop.c:273          
+      0.0                0          3          0.0          0.0          0          0          0.0  Create@gpu_omp_sin_knoop.c:287          
+      0.0                0          3          0.0          0.0          0          0          0.0  Create@gpu_omp_sin_knoop.c:55           
+      0.0                0          3          0.0          0.0          0          0          0.0  Delete@gpu_omp_sin_knoop.c:119          
+      0.0                0          3          0.0          0.0          0          0          0.0  Delete@gpu_omp_sin_knoop.c:151          
+      0.0                0          1          0.0          0.0          0          0          0.0  Delete@gpu_omp_sin_knoop.c:276          
+      0.0                0          3          0.0          0.0          0          0          0.0  Delete@gpu_omp_sin_knoop.c:294          
+      0.0                0          3          0.0          0.0          0          0          0.0  Delete@gpu_omp_sin_knoop.c:73           
+
+Generated:
+    /home/3686/cpeg667/profiles/7886485/nsys_omp_gpu_2048.nsys-rep
+    /home/3686/cpeg667/profiles/7886485/nsys_omp_gpu_2048.sqlite

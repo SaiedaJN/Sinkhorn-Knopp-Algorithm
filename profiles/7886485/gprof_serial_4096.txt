@@ -1,0 +1,8 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 91.25      1.48     1.48        3   492.77   492.77  column_scaling
+  5.59      1.57     0.09        3    30.17    30.17  row_scaling
+  3.72      1.63     0.06        3    20.11    20.11  row_error

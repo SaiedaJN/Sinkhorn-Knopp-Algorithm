@@ -1,0 +1,68 @@
+libcupti.so not found
+
+Accelerator Kernel Timing data
+/home/3686/cpeg667/acc_sin_knoop.c
+  row_scaling  NVIDIA  devicenum=0
+    time(us): 58
+    47: compute region reached 3 times
+        47: kernel launched 3 times
+            grid: [2048]  block: [128]
+            elapsed time(us): total=449 max=169 min=139 avg=149
+        47: reduction kernel launched 3 times
+            grid: [1]  block: [256]
+            elapsed time(us): total=47 max=16 min=15 avg=15
+    47: data region reached 12 times
+        47: data copyin transfers: 3
+             device time(us): total=17 max=7 min=5 avg=5
+        64: data copyout transfers: 3
+             device time(us): total=41 max=21 min=10 avg=13
+/home/3686/cpeg667/acc_sin_knoop.c
+  column_scaling  NVIDIA  devicenum=0
+    time(us): 43
+    102: compute region reached 3 times
+        102: kernel launched 3 times
+            grid: [16]  block: [128]
+            elapsed time(us): total=3,032 max=1,015 min=1,008 avg=1,010
+        102: reduction kernel launched 3 times
+            grid: [1]  block: [256]
+            elapsed time(us): total=42 max=14 min=14 avg=14
+    102: data region reached 12 times
+        102: data copyin transfers: 3
+             device time(us): total=14 max=5 min=4 avg=4
+        120: data copyout transfers: 3
+             device time(us): total=29 max=10 min=9 avg=9
+/home/3686/cpeg667/acc_sin_knoop.c
+  row_error  NVIDIA  devicenum=0
+    time(us): 44
+    149: compute region reached 3 times
+        149: kernel launched 3 times
+            grid: [2048]  block: [128]
+            elapsed time(us): total=182 max=61 min=60 avg=60
+        149: reduction kernel launched 3 times
+            grid: [1]  block: [256]
+            elapsed time(us): total=48 max=16 min=16 avg=16
+    149: data region reached 12 times
+        149: data copyin transfers: 3
+             device time(us): total=14 max=5 min=4 avg=4
+        159: data copyout transfers: 3
+             device time(us): total=30 max=10 min=10 avg=10
+/home/3686/cpeg667/acc_sin_knoop.c
+  main  NVIDIA  devicenum=0
+    time(us): 14,420
+    297: data region reached 1 time
+        297: data copyin transfers: 3
+             device time(us): total=7,475 max=7,453 min=10 avg=2,491
+    303: data region reached 1 time
+        303: data copyout transfers: 1
+             device time(us): total=6,945 max=6,945 min=6,945 avg=6,945
+Enter the 2048 row targets:
+Enter the 2048 column targets:
+
+Matrix: 2048 x 2048, running on GPU
+
+Result after 3 iterations:
+Largest row error    : 8.292e-11
+Largest column error : 5.329e-15
+Copy to GPU: 0.0077 seconds
+Time 0.0043 seconds (1.439 ms per iterations).
+Copy back to CPU: 0.0070 seconds

@@ -1,0 +1,20 @@
+==PROF== Connected to process 74124 (/home/3686/cpeg667/bin/omp_gpu)
+==PROF== Profiling "nvkernel_main_F1L273_18" - 0 (1/6): 0%....50%....100% - 20 passes
+==PROF== Profiling "nvkernel_row_scaling_F1L55_2" - 1 (2/6): 0%....50%....100% - 20 passes
+==PROF== Profiling "nvkernel_column_scaling_F1L10..." - 2 (3/6): 0%....50%....100% - 20 passes
+==PROF== Profiling "nvkernel_row_error_F1L141_13" - 3 (4/6): 0%....50%....100% - 20 passes
+==PROF== Profiling "nvkernel_row_scaling_F1L55_2" - 4 (5/6): 0%....50%....100% - 20 passes
+==PROF== Profiling "nvkernel_column_scaling_F1L10..." - 5 (6/6): 0%....50%....100% - 20 passes
+==PROF== Disconnected from process 74124
+Enter the 2048 row targets:
+Enter the 2048 column targets:
+
+Matrix: 2048 x 2048, running on GPUs
+
+Result after 3 iterations:
+Largest row error    : 8.292e-11
+Largest column error : 5.329e-15
+Copy to GPU: 0.0118 seconds
+Time 0.5492 seconds (183.075 ms per iterations).
+Copy back to CPU: 0.0071 seconds
+==PROF== Report: /home/3686/cpeg667/profiles/7886485/ncu_omp_gpu_2048.ncu-rep

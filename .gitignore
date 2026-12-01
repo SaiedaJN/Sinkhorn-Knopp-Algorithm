@@ -7,3 +7,4 @@ results/
 *.npy
 __pycache__/
 .ipynb_checkpoints/
+matrices/matrix_4096.txt

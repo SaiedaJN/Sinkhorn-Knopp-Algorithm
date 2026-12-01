@@ -1,0 +1,11 @@
+Enter the number of rows and columns:
+Enter the 4096 x 4096 matrix (non-negative numbers):
+Enter the 4096 row targets:
+Enter the 4096 column targets:
+
+Matrix: 4096 x 4096, running on CPU (serial)
+
+Result after 3 iterations:
+Largest row error    : 1.194e-11
+Largest column error : 8.438e-15
+Time 1.6212 seconds (540.401 ms per iterations).
